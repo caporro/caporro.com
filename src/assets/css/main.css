@@ -2,71 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Add Your Custom CSS Here */
-
-.prose img {
-  border-radius: 30px;
+:root {
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", Georgia, serif;
+  --paper: #fefefd;
+  --ink: #191c22;
+  --muted: #626873;
+  --accent: #254abf;
+  --tint: #e4edff;
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --gutter-top: clamp(36px, 6vw, 65px);
+  color-scheme: light;
 }
-
-#sun {
-  transform: translate3d(0, 0px, 0);
+:root.dark {
+  --paper: #15171b;
+  --ink: #f6f7fa;
+  --muted: #b6bcc7;
+  --accent: #9bb7ff;
+  --tint: #293856;
+  color-scheme: dark;
 }
-
-#moon {
-  transform: translate3d(0, 0px, 0);
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
 }
-
-#darkToggle:hover #sun {
-  transform: translate3d(0, 10px, 0);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
-
-#darkToggle:hover #moon {
-  transform: translate3d(0, 10px, 0);
+:target { scroll-margin-block-start: 24px; }
+.skip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  background: var(--paper);
+  color: var(--accent);
+  padding: 8px;
+  transform: translateY(-150%);
 }
-
-html.dark #darkToggle:hover .horizon {
-  border-color: #718096 !important;
+.skip:focus { transform: none; }
+.sheet {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 23% minmax(0, 1fr);
+  column-gap: 8%;
+  max-width: 1030px;
+  margin: auto;
+  padding: var(--gutter-top) min(5.5vw, 57px) 28px;
 }
-
-html.dark {
-    color-scheme: dark;
+main { min-width: 0; }
+.reading { max-width: 630px; }
+.page-title {
+  font: 600 clamp(30px, 4.2vw, 43px)/1.1 var(--sans);
+  letter-spacing: -.048em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-
-.horizon .setting {
-  animation: 1s ease 0s 1 setting;
+.back-link, .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent);
+  font: 500 15px/1.35 var(--sans);
+  letter-spacing: -.012em;
 }
-
-.horizon .rising {
-  animation: 1s ease 0s 1 rising;
+.back-link { margin: -8px 0 12px; }
+.back-link:hover, .text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
+.reading .prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--line);
+  max-width: none;
+  font: 400 19px/1.55 var(--serif);
+  overflow-wrap: anywhere;
+}
+.reading .prose :is(h2,h3,h4) {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 1.6em 0 .6em;
+}
+.reading .prose h2 { font-size: 1.45em; }
+.reading .prose p { margin-block: 16px; }
+.reading .prose a { text-underline-offset: .16em; }
+.reading .prose summary {
+  color: var(--accent);
+  font: 500 15px/1.35 var(--sans);
+  cursor: pointer;
+  padding: 12px 0;
+}
+.reading .prose img { height: auto; margin: 20px auto; }
+.reading .prose :is(pre, table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: .82em;
+  line-height: 1.55;
+}
+.reading .prose table { font-family: var(--sans); overflow-wrap: normal; }
+.reading .prose code { font-weight: 400; }
+.reading .prose code::before, .reading .prose code::after { content: none; }
 
-@keyframes setting {
-  0% {
-    transform: translate3d(0, 10px, 0)
+@media (max-width: 680px) {
+  .sheet {
+    display: block;
+    padding: 26px 6vw 24px;
   }
-
-  40% {
-    transform: translate3d(0, -2px, 0)
-  }
-
-  to {
-    transform: translate3d(0, 30px, 0)
-  }
-}
-
-@keyframes rising {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 30px, 0)
-  }
-
-  40% {
-    opacity: 1;
-    transform: translate3d(0, -2px, 0)
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 10, 0)
-  }
+  main { margin-top: 21px; }
+  .page-title { font-size: clamp(29px, 6.8vw, 38px); }
+  .reading .prose { font-size: 18px; }
 }

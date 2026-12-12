@@ -1,5 +1,8 @@
 ---
 title: "StripFlowing: A Physical Attention Protocol for Developers Managing Parallel AI Agents"
+shortTitle: "StripFlowing — a paper queue for AI agents"
+topic: "Working with AI agents"
+readNext: "ai-made-my-teams-faster-context-became-the-hard-part"
 description: "AI runs in parallel. Your attention doesn't. StripFlowing is a physical attention queue for developers managing multiple AI agents in parallel."
 dateFormatted: March 29, 2026
 tags: ["AI", "Productivity", "Engineering Management"]
@@ -83,7 +86,12 @@ The rules:
 
 **When the strip is done, it leaves the bay.** Task closed, strip tossed. The slot opens up.
 
+<details>
+<summary>Watch the StripFlowing cycle</summary>
+
 ![StripFlowing cycle animation](/assets/images/posts/stripflowing-cycle.gif)
+
+</details>
 
 That's the entire method. Three fields on a card. A FIFO queue. The constraint of one strip at a time.
 

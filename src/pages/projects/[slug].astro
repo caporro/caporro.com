@@ -1,0 +1,71 @@
+---
+import projects from "../../collections/projects.json";
+import BackLink from "../../components/back-link.astro";
+import StoryLink from "../../components/story-link.astro";
+import Layout from "../../layouts/main.astro";
+import { getWriting } from "../../lib/writing";
+
+export async function getStaticPaths() {
+  const writing = await getWriting();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      story: writing.find(({ entry }) => entry.collection === "post" && entry.slug === project.post),
+    },
+  }));
+}
+
+const { project, story } = Astro.props;
+---
+
+<Layout title={project.name} description={project.intro} ogImage={project.image}>
+  <article class="reading">
+    <BackLink
+      href="/projects/"
+      label="All projects"
+      origins={story ? [{ from: "article", href: story.href, label: "Back to article" }] : []}
+    />
+    <h1 class="page-title">{project.name}</h1>
+    <div class="prose dark:prose-invert">
+      <p>{project.intro}</p>
+    </div>
+    <a class="preview" href={project.image} aria-label={`View full-size image of ${project.name}`}>
+      <img src={project.image} alt={project.alt} width={project.width} height={project.height} />
+    </a>
+    <ul class="resources">
+      {project.links.map(({ href, label }) => (
+        <li><a class="text-link" href={href}>{label}</a></li>
+      ))}
+    </ul>
+    {story && (
+      <StoryLink
+        href={`${story.href}?from=projects/${project.slug}`}
+        label="The story behind it"
+        title={story.title}
+      />
+    )}
+  </article>
+</Layout>
+
+<style>
+  .preview {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 18px auto 12px;
+    cursor: zoom-in;
+  }
+
+  img {
+    width: auto;
+    height: auto;
+    max-height: 240px;
+  }
+
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+</style>

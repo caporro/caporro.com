@@ -1,0 +1,72 @@
+---
+import { formatDate, type Writing } from "../lib/writing";
+
+interface Props {
+  items: Writing[];
+  from?: string;
+}
+
+const { items, from } = Astro.props;
+const years = new Set(items.map(({ date }) => date.getUTCFullYear()));
+---
+
+{Array.from(years, (year) => (
+  <section>
+    <h2>{year}</h2>
+    <ul>
+      {items.filter(({ date }) => date.getUTCFullYear() === year).map(({ title, href, date }) => (
+        <li>
+          <a href={from ? `${href}?from=${from}` : href}>
+            <span>{title}</span>
+            <time datetime={date.toISOString().slice(0, 10)} aria-label={formatDate(date, "long")}>
+              {formatDate(date)}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+
+<style>
+  section + section { margin-top: 20px; }
+  h2 {
+    color: var(--accent);
+    font: italic 400 clamp(25px, 3.55vw, 32px)/1.15 var(--serif);
+    letter-spacing: -.03em;
+    margin-bottom: 7px;
+  }
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 44px;
+    padding: 14px 0;
+    font: 500 clamp(17px, 2.35vw, 20px)/1.35 var(--sans);
+    letter-spacing: -.025em;
+  }
+  a span { text-wrap: balance; overflow-wrap: anywhere; }
+  time {
+    flex-shrink: 0;
+    color: var(--muted);
+    font: 400 14px/1.5 var(--sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.01em;
+  }
+  a:is(:hover, :focus-visible) span {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    text-decoration-thickness: 1px;
+  }
+  @media (max-width: 680px) {
+    section + section { margin-top: 16px; }
+    h2 { font-size: 25px; margin-bottom: 3px; }
+    a { font-size: 17px; padding-block: 12px; gap: 14px; }
+    time { font-size: 13px; }
+  }
+  @media (max-width: 365px) {
+    a { font-size: 16px; gap: 10px; }
+  }
+</style>

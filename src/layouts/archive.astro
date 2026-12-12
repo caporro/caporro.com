@@ -1,0 +1,19 @@
+---
+import WritingList from "../components/writing-list.astro";
+import type { Writing } from "../lib/writing";
+import Layout from "./main.astro";
+
+interface Props {
+  title: string;
+  items: Writing[];
+}
+
+const { title, items } = Astro.props;
+const from = Astro.url.pathname.replace(/^\/|\/$/g, "");
+---
+
+<Layout title={title} description={`${title} by Claudio Caporro, in reverse chronological order.`}>
+  <a class="back-link" href="/"><span aria-hidden="true">←</span> All writing</a>
+  <h1 class="page-title mb-6">{title}</h1>
+  <WritingList items={items} from={from} />
+</Layout>

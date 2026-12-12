@@ -1,22 +1,6 @@
 [
-	{
-		"name": "Home",
-		"url": "/"
-	},
-	{
-		"name": "Posts",
-		"url": "/posts"
-	},
-	{
-		"name": "Notes",
-		"url": "/notes"
-	},
-	{
-		"name": "Speaking",
-		"url": "/speaking"
-	},
-	{
-		"name": "About",
-		"url": "/about"
-	}
+	{ "name": "Writing", "url": "/" },
+	{ "name": "Topics", "url": "/topics/" },
+	{ "name": "Projects", "url": "/projects/" },
+	{ "name": "About", "url": "/about/" }
 ]

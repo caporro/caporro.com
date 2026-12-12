@@ -1,5 +1,7 @@
 ---
 title: "What If an AI Assistant Was Just a Link?"
+topic: "Working with AI agents"
+readNext: "ai-made-my-teams-faster-context-became-the-hard-part"
 description: "I want sharing an AI assistant to feel as simple as sending a link. tabs.chat brings the model, instructions, tools, and starting points together so someone else can make them their own."
 dateFormatted: November 3, 2026
 image: /assets/images/posts/tabs-chat-assistant-link-cover.png

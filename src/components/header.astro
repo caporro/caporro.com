@@ -1,116 +1,148 @@
 ---
-import menus from "../collections/menu.json";
-import Logo from "../components/logo.astro";
+import menu from "../collections/menu.json";
+
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const section = path.startsWith("/speaking") ? "/about/" :
+  menu.find(({ url }) => url !== "/" && path.startsWith(url))?.url ?? "/";
 ---
 
-<!-- This is an invisible div with relative position so that it takes up the height of the menu (because menu is absolute/fixed) -->
-<div class="relative w-full h-20 opacity-0 pointer-events-none"></div>
-<header id="header" class="absolute top-0 z-50 w-full h-20">
-  <div
-    class="flex items-center justify-between h-full max-w-5xl pl-6 pr-4 mx-auto border-b border-l-0 border-r-0 border-transparent select-none lg:border-r lg:border-l lg:rounded-b-xl"
-  >
-    <Logo />
-    <div
-      id="mobileMenuBackground"
-      onclick="closeMobileMenu()"
-      class="fixed inset-0 z-20 hidden w-screen h-screen duration-300 ease-out bg-white/90 dark:bg-neutral-950/90"
-    >
-    </div>
-    <nav
-      class="relative z-30 flex flex-row-reverse justify-start w-full text-sm sm:justify-end text-neutral-500 dark:text-neutral-400 sm:flex-row"
-    >
-      <div
-        id="openMenu"
-        class="flex flex-col items-end justify-center w-6 h-6 ml-4 cursor-pointer sm:hidden"
-      >
-        <svg
-          class="w-8 h-8 dark:text-neutral-200"
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          stroke="currentColor"><path d="M4 8h16M4 16h16"></path></svg
-        >
-      </div>
-      <div
-        id="closeMenu"
-        class="flex flex-col items-end justify-center hidden w-6 h-6 ml-4 -translate-x-1 cursor-pointer sm:hidden"
-      >
-        <svg
-          class="w-6 h-6 text-neutral-600 dark:text-neutral-200"
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          stroke="currentColor"><path d="M6 18L18 6M6 6l12 12"></path></svg
-        >
-      </div>
-      <div
-        id="menu"
-        class="fixed top-[75px] ease-out duration-300 sm:top-0 w-full left-0 sm:py-0 pt-7 pb-4 dm:mx-0 left-0 z-40 flex-col items-end justify-start hidden w-full h-auto text-sm sm:text-base sm:h-auto sm:relative sm:flex-row sm:flex sm:text-sm sm:w-auto sm:pr-0 sm:pt-0"
-      >
-        <div
-          class="absolute inset-0 top-0 right-0 block w-full h-full px-3 sm:hidden"
-        >
-          <div
-            class="relative w-full h-full bg-white border border-dashed border-neutral-300 dark:border-neutral-700 backdrop-blur-sm rounded-xl dark:bg-neutral-950"
-          >
-          </div>
-        </div>
-        {
-          menus.map((menu) => {
-            return (
-              <a
-                href={menu.url}
-                class="relative flex items-center justify-center w-full px-3 py-2 font-medium tracking-wide text-center duration-200 ease-out sm:py-0 sm:mb-0 md:w-auto hover:text-neutral-900 dark:hover:text-white"
-              >
-                {menu.name}
-              </a>
-            )
-          })
-        }
-      </div>
-      <div
-        id="darkToggle"
-        class="relative flex items-center pl-6 ml-4 font-medium tracking-wide cursor-pointer text-neutral-800 group dark:text-white"
-      >
-        <div
-          class="absolute left-0 flex items-center justify-center w-6 h-6 overflow-hidden border-b border-transparent horizon group-hover:border-neutral-600"
-        >
-          <svg
-            class="absolute w-6 h-6 transition duration-700 transform ease"
-            id="sun"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            ><path
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-            ></path></svg
-          >
-          <svg
-            class="absolute hidden w-6 h-6 transition duration-700 transform ease"
-            id="moon"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            ><path
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-            ></path></svg
-          >
-        </div>
-        <span class="hidden sm:inline-block">
-          <span id="dayText" class="ml-2">Day mode</span>
-          <span id="nightText" class="hidden ml-2">Night mode</span>
-        </span>
-      </div>
-    </nav>
-  </div>
+<header>
+  <a class="byline" href="/">
+    <span class="portrait">
+      <img src="/assets/images/claudio-avatar.webp" alt="" width="192" height="288" />
+    </span>
+    <span>
+      <span class="name">Claudio Caporro</span>
+      <span class="tagline">I write about AI and the teams I lead.</span>
+    </span>
+  </a>
+  <nav aria-label="Main">
+    {menu.map(({ name, url }) => (
+      <a href={url} aria-current={path === url ? "page" : section === url ? "location" : undefined}>
+        {name}
+      </a>
+    ))}
+  </nav>
+  <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+      <path class="dark:hidden" d="M20.35 15.35a9 9 0 0 1-11.7-11.7A9 9 0 1 0 20.35 15.35Z" />
+      <path class="hidden dark:block" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z" />
+    </svg>
+  </button>
 </header>
+
+<style>
+  header, .byline, nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  header { gap: 26px; }
+  .byline { gap: 15px; }
+  .portrait {
+    position: relative;
+    flex: none;
+    width: 64px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--tint);
+  }
+  .portrait img {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 106%;
+    object-fit: cover;
+    object-position: 50% 1%;
+    clip-path: ellipse(50% 50%);
+  }
+  .name {
+    display: block;
+    font: 600 clamp(19px, 2.52vw, 24px)/1.16 var(--sans);
+    letter-spacing: -.052em;
+    text-wrap: balance;
+  }
+  .tagline {
+    display: block;
+    margin-top: 7px;
+    font: italic 400 clamp(16px, 2.15vw, 18px)/1.28 var(--serif);
+    letter-spacing: -.016em;
+    text-wrap: balance;
+    color: var(--muted);
+  }
+  nav {
+    font: 500 15px/1 var(--sans);
+    letter-spacing: -.01em;
+    color: var(--muted);
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    position: relative;
+  }
+  nav a:hover, nav a[aria-current], .byline:hover .name { color: var(--accent); }
+  nav a[aria-current] { font-weight: 600; }
+  nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 3px);
+    left: -14px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  #theme {
+    width: 44px;
+    height: 44px;
+    margin: -10px 0 0 -12px;
+    border-radius: 50%;
+  }
+  #theme svg { margin: auto; }
+  #theme:hover { background: var(--tint); color: var(--accent); }
+  @media (min-width: 681px) and (min-height: 570px) {
+    header { position: sticky; top: var(--gutter-top); }
+  }
+  @media (max-width: 680px) {
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px 6px;
+    }
+    .byline {
+      flex-direction: row;
+      align-items: center;
+      justify-self: start;
+      gap: 12px;
+    }
+    .portrait { width: 50px; }
+    .name { font-size: 22px; }
+    .tagline { font-size: 16px; margin-top: 3px; }
+    #theme { grid-area: 1 / 2; margin: 0 -9px 0 0; }
+    nav {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    nav a { min-height: 46px; }
+    nav a[aria-current]::after {
+      inset: auto 0 0;
+      height: 2px;
+      width: auto;
+      border-radius: 0;
+    }
+  }
+  @media (max-width: 365px) {
+    .portrait { width: 44px; }
+    .name { font-size: 20px; }
+    .tagline { font-size: 15px; }
+    nav { font-size: 14px; }
+  }
+  @media (pointer: coarse) {
+    nav a { min-width: 44px; min-height: 44px; }
+  }
+</style>

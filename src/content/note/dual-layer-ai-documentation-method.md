@@ -1,5 +1,8 @@
 ---
 title: "Dual-Layer AI Documentation Method: An AI-First Documentation System for Repositories"
+shortTitle: "Dual-Layer AI Documentation Method"
+topic: "Keeping docs current"
+readNext: "outdated-docs-are-worse-than-no-docs"
 description: "A practical AI-first documentation framework for software repositories: bootstrap docs, feature guides, rules, workflows, and incremental updates for AI agents."
 dateFormatted: April 20, 2026
 type: "resource"

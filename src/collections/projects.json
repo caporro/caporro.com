@@ -1,8 +1,55 @@
 [
 	{
-		"name": "readit.md",
-		"description": "Portable context for AI agents — share your knowledge base as a link.",
-		"image": "/assets/images/projects/readit-md.png",
-		"url": "/projects/readit-md"
+		"slug": "tabs-chat",
+		"name": "tabs.chat",
+		"post": "what-if-an-ai-assistant-was-just-a-link",
+		"description": "Share an assistant",
+		"intro": "Pass on the model, instructions and starting prompts in one link. The recipient can make a copy and adapt it.",
+		"image": "/assets/images/posts/tabs-chat-project-update-reviewer.png",
+		"alt": "Project Update Reviewer in tabs.chat with three starting prompts",
+		"width": 2400,
+		"height": 1560,
+		"links": [
+			{ "label": "Open tabs.chat", "href": "https://tabs.chat/" },
+			{ "label": "GitHub", "href": "https://github.com/caporro/tabs.chat" }
+		]
+	},
+	{
+		"slug": "devsync",
+		"name": "Devsync",
+		"post": "ai-made-my-teams-faster-context-became-the-hard-part",
+		"description": "Keep team decisions in sync",
+		"intro": "A place for people and agents to pick up the latest decisions, files and open questions for a piece of work.",
+		"image": "/assets/images/posts/devsync-operational-memory-context.png",
+		"alt": "A workstream in Devsync",
+		"width": 1200,
+		"height": 630,
+		"links": [
+			{
+				"label": "Devsync on GitHub",
+				"href": "https://github.com/caporro/devsync"
+			}
+		]
+	},
+	{
+		"slug": "stripflowing",
+		"name": "StripFlowing",
+		"post": "stripflowing-attention-management-parallel-ai-agents",
+		"description": "Manage parallel AI agents",
+		"intro": "A paper queue for the moment three agents finish at once. I write down the task and exactly where to pick it up again.",
+		"image": "/assets/images/posts/stripflowing-desk.jpg",
+		"alt": "My StripFlowing desk with handwritten strips",
+		"width": 1280,
+		"height": 960,
+		"links": [
+			{
+				"label": "Printable template (PDF)",
+				"href": "/assets/files/stripflowing-cut-template.pdf"
+			},
+			{
+				"label": "3D models on MakerWorld",
+				"href": "https://makerworld.com/en/models/2588065-stripflowing-desk-physical-attention-queue#profileId-2855336"
+			}
+		]
 	}
 ]

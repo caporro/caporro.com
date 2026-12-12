@@ -1,108 +1,126 @@
 ---
+import projects from "../collections/projects.json";
+import BackLink from "../components/back-link.astro";
 import Newsletter from "../components/newsletter.astro";
+import StoryLink from "../components/story-link.astro";
+import { formatDate, tagSlug, topicSlug, type Writing } from "../lib/writing";
 import Layout from "./main.astro";
 
-const { title, description, dateFormatted, image, tags = [], readingTime } = Astro.props;
-
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
-function formatDatePublished(date: string | undefined) {
-  if (!date) return undefined;
-
-  const parsed = new Date(`${date} UTC`);
-  if (Number.isNaN(parsed.getTime())) return undefined;
-
-  return parsed.toISOString().slice(0, 10);
+interface Props {
+  item: Writing;
+  next?: Writing;
+  previous: Writing[];
 }
 
-const datePublished = formatDatePublished(dateFormatted);
+const { item, next, previous } = Astro.props;
+const { entry, date, minutes, topic, tags } = item;
+const { Content, headings } = await entry.render();
+const { title, description } = entry.data;
+const project = projects.find((project) => project.post === entry.slug);
+const image = entry.collection === "post" ? entry.data.image : undefined;
+const archive = entry.collection === "post" ? "posts" : "notes";
+const archiveTitle = archive === "posts" ? "Posts" : "Notes";
+const slug = topicSlug(topic);
+const origins = [
+  { from: `topics/${slug}`, href: `/topics/#${slug}`, label: topic, section: "/topics/" },
+  { from: "about", href: "/about/", label: "About", section: "/about/" },
+  { from: archive, href: `/${archive}/`, label: archiveTitle },
+  ...tags.map((tag) => ({ from: `tag/${tagSlug(tag)}`, href: `/tag/${tagSlug(tag)}/`, label: tag })),
+  ...previous.map(({ entry, href }) => ({ from: entry.slug, href, label: "Back to article" })),
+];
+if (project) {
+  origins.push({
+    from: `projects/${project.slug}`, href: `/projects/${project.slug}/`, label: project.name, section: "/projects/",
+  });
+}
+const url = new URL(item.href, Astro.site).href;
+const datePublished = date.toISOString().slice(0, 10);
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: title,
-  description: description,
-  url: canonicalUrl,
-  ...(image ? { image: new URL(image, Astro.site).href } : {}),
-  ...(datePublished ? { datePublished } : {}),
-  author: {
-    "@type": "Person",
-    name: "Claudio Caporro",
-    url: "https://caporro.com/about",
-  },
-  publisher: {
-    "@type": "Person",
-    name: "Claudio Caporro",
-    url: "https://caporro.com",
-  },
+  description,
+  url,
+  ...(image && { image: new URL(image, Astro.site).href }),
+  datePublished,
+  author: { "@type": "Person", name: "Claudio Caporro", url: "https://caporro.com/about/" },
+  publisher: { "@type": "Person", name: "Claudio Caporro", url: "https://caporro.com/" },
 });
+const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalUrl={canonicalUrl}
-  ogImage={image}
-  ogType="article"
->
+<Layout title={title} description={description} canonicalUrl={url} ogImage={image} ogType="article">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={jsonLd} />
+    <meta property="article:published_time" content={datePublished} />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
   </Fragment>
-  <main
-    class="relative z-30 max-w-4xl pb-1 mx-auto mt-10 bg-white dark:bg-neutral-950 md:rounded-t-md text-neutral-900"
-  >
-    <div
-      class="relative flex flex-col px-5 pt-6 border-t border-b-0 md:border-r md:border-l md:pt-20 lg:px-0 justify-stretch md:rounded-t-2xl border-neutral-200 dark:border-neutral-800"
-    >
-      <div
-        class="absolute top-0 left-0 hidden w-px h-full mt-1 -translate-x-px md:block bg-gradient-to-b from-transparent to-white dark:to-neutral-950"
-      >
-      </div>
-      <div
-        class="absolute top-0 right-0 hidden w-px h-full mt-1 translate-x-px md:block bg-gradient-to-b from-transparent to-white dark:to-neutral-950"
-      >
-      </div>
-      <h1
-        class="w-full max-w-2xl mx-auto text-3xl font-bold leading-tight tracking-tighter text-left md:mb-6 md:text-4xl dark:text-neutral-100 lg:text-5xl md:leading-none"
-      >
-        {title}
-      </h1>
-
-      <!-- Meta: date, reading time, tags -->
-      <div class="w-full max-w-2xl mx-auto mb-10 flex flex-wrap items-center gap-3 text-sm text-neutral-500 dark:text-neutral-400">
-        {dateFormatted && (
-          <span>{dateFormatted}</span>
-        )}
-        {readingTime && (
-          <>
-            <span class="text-neutral-300 dark:text-neutral-600">·</span>
-            <span>{readingTime} min read</span>
-          </>
-        )}
-        {tags && tags.length > 0 && (
-          <>
-            <span class="text-neutral-300 dark:text-neutral-600">·</span>
-            <div class="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <a
-                  href={`/tag/${tag.toLowerCase().replace(/\s+/g, "-")}`}
-                  class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-150"
-                >
-                  {tag}
-                </a>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
+  <article class="reading">
+    <BackLink href="/" label="All writing" origins={origins} />
+    <h1 class="page-title">{item.title}</h1>
+    <p class="meta">
+      <time datetime={datePublished}>{formatDate(date, "long")}</time>
+      · {entry.collection === "note" && entry.data.type === "resource" ? "Guide" : `${minutes} min read`}
+    </p>
+    {sections.length >= 5 && (
+      <details class="contents-list">
+        <summary>In this {entry.collection === "note" ? "guide" : "article"}</summary>
+        <ol>
+          {sections.map(({ slug, text }) => (
+            <li><a class="text-link" href={`#${slug}`}>{text}</a></li>
+          ))}
+        </ol>
+      </details>
+    )}
+    <div class="prose dark:prose-invert">
+      <Content />
     </div>
-
-    <article
-      class="w-full max-w-2xl mx-auto mb-10 prose-sm prose px-7 lg:px-0 lg:prose-lg dark:prose-invert"
-    >
-      <slot />
-    </article>
-
-    <div class="w-full max-w-2xl mx-auto px-7 lg:px-0">
-      <Newsletter />
+    {project && (
+      <a class="text-link" href={`/projects/${project.slug}/?from=article`}>
+        Explore {project.name} <span aria-hidden="true">→</span>
+      </a>
+    )}
+    {next && (
+      <StoryLink
+        href={`${next.href}?from=${entry.slug}`}
+        label={next.entry.collection === "note" ? "Try the method" : "Read next"}
+        title={next.title}
+      />
+    )}
+    <Newsletter />
+    <div class="archive-links">
+      <a class="text-link" href="/">All writing</a>
+      <a class="text-link" href={`/${archive}/`}>{archiveTitle}</a>
+      <a class="text-link" href={`/topics/#${slug}`}>{topic}</a>
+      <a class="text-link" href="#content">Back to top ↑</a>
     </div>
-  </main>
+    {tags.length > 0 && (
+      <details>
+        <summary>Tags</summary>
+        <ul class="tags">
+          {tags.map((tag) => (
+            <li><a class="text-link" href={`/tag/${tagSlug(tag)}/`}>{tag}</a></li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </article>
 </Layout>
+
+<style>
+  .meta {
+    font: 400 14px/1.4 var(--sans);
+    margin: 14px 0 20px;
+    color: var(--muted);
+  }
+  .contents-list { margin: -8px 0 16px; }
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    padding: 12px 0;
+    font: 500 15px/1.35 var(--sans);
+    color: var(--accent);
+  }
+  summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .archive-links, .tags { display: flex; gap: 0 20px; flex-wrap: wrap; }
+  .archive-links { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 8px; }
+</style>

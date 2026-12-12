@@ -1,5 +1,7 @@
 ---
 title: "AI Made My Teams Faster. Context Became the Hard Part."
+topic: "Leading teams"
+readNext: "stripflowing-attention-management-parallel-ai-agents"
 description: "Execution is getting cheaper. Keeping humans, assistants, automations, and AI agents aligned on what is actually true is becoming the real work."
 dateFormatted: June 13, 2026
 image: /assets/images/posts/devsync-operational-memory-context.png

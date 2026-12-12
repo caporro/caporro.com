@@ -1,0 +1,52 @@
+---
+export interface Origin {
+  from: string;
+  href: string;
+  label: string;
+  section?: string;
+}
+
+interface Props {
+  href: string;
+  label: string;
+  origins: Origin[];
+}
+
+const { href, label, origins } = Astro.props;
+---
+
+<a class="back-link" href={href} data-origins={JSON.stringify(origins)}>
+  <span aria-hidden="true">←</span> <span data-label>{label}</span>
+</a>
+
+<script>
+  import type { Origin } from "./back-link.astro";
+
+  // Pages are static. Only use destinations generated at build time.
+  const from = new URLSearchParams(location.search).get("from");
+  const back = document.querySelector<HTMLAnchorElement>("[data-origins]");
+  if (from && back?.dataset.origins) {
+    const origins: Origin[] = JSON.parse(back.dataset.origins);
+    const origin = origins.find((option) => option.from === from);
+    if (origin) {
+      back.href = origin.href;
+      // Keep the original topic when returning through a project or a second article.
+      if (document.referrer) {
+        const previous = new URL(document.referrer);
+        const context = previous.searchParams.get("from");
+        if (context && previous.origin === location.origin && previous.pathname === back.pathname) {
+          const target = new URL(back.href);
+          target.searchParams.set("from", context);
+          back.href = target.href;
+        }
+      }
+      back.querySelector("[data-label]").textContent = origin.label;
+      if (origin.section) {
+        for (const link of document.querySelectorAll<HTMLAnchorElement>("header nav a")) {
+          if (link.pathname === origin.section) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      }
+    }
+  }
+</script>

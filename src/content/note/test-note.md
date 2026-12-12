@@ -1,5 +1,6 @@
 ---
 title: "Test Note"
+draft: true
 description: "This is a test note to verify the notes system works"
 dateFormatted: "August 17, 2025"
 ---

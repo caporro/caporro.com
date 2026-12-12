@@ -1,33 +1,29 @@
 ---
-// Newsletter signup component
-// Currently configured for Buttondown (buttondown.com).
-// To connect: replace "YOUR_BUTTONDOWN_USERNAME" with your actual username,
-// or swap the action URL for your provider (Mailchimp, ConvertKit, Resend, etc.)
-const NEWSLETTER_ACTION = "https://buttondown.com/api/emails/embed-subscribe/claudiocaporro";
+const action = "https://buttondown.com/api/emails/embed-subscribe/claudiocaporro";
 ---
 
-<div class="relative border border-dashed border-neutral-300 dark:border-neutral-700 rounded-2xl p-8 my-10 bg-neutral-50 dark:bg-neutral-900">
-  <h3 class="text-xl font-bold mb-2 dark:text-neutral-100">Stay in the loop</h3>
-  <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-5">
-    New articles on AI, engineering management, and surviving legacy code — directly in your inbox. No spam, unsubscribe anytime.
-  </p>
-  <form
-    action={NEWSLETTER_ACTION}
-    method="post"
-    class="flex flex-col sm:flex-row gap-3"
-  >
-    <input
-      type="email"
-      name="email"
-      placeholder="you@example.com"
-      required
-      class="flex-1 px-4 py-2.5 text-sm rounded-xl border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-    />
-    <button
-      type="submit"
-      class="px-5 py-2.5 text-sm font-semibold rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-700 dark:hover:bg-neutral-200 transition-colors duration-200"
-    >
-      Subscribe
-    </button>
+<section aria-labelledby="newsletter-title">
+  <h2 id="newsletter-title">New articles by email</h2>
+  <form action={action} method="post">
+    <label class="sr-only" for="email">Email address</label>
+    <input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+    <button type="submit">Subscribe</button>
   </form>
-</div>
+  <a class="text-link" href="/rss.xml">Follow via RSS</a>
+</section>
+
+<style>
+  section {
+    border-top: 1px solid var(--line);
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+  h2 { font: 500 17px/1.4 var(--sans); letter-spacing: -.02em; }
+  form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  input, button { min-height: 44px; padding: 8px 14px; border-radius: 6px; }
+  input { flex: 1 1 185px; min-width: 0; border: 1px solid var(--muted); background: transparent; }
+  input::placeholder { color: var(--muted); }
+  button { color: var(--paper); background: var(--accent); font-weight: 500; }
+  button:hover { background: var(--ink); }
+  @media (max-width: 365px) { button { width: 100%; } }
+</style>

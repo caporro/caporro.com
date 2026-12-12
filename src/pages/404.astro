@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/main.astro";
+---
+
+<Layout
+  title="Page not found"
+  description="Find an article by year or topic."
+  canonicalUrl={new URL("/404.html", Astro.site).href}
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="reading">
+    <h1 class="page-title">Page not found</h1>
+    <div class="prose dark:prose-invert">
+      <p>Browse <a href="/">all writing</a> by date or <a href="/topics/">choose a topic</a>.</p>
+    </div>
+  </div>
+</Layout>

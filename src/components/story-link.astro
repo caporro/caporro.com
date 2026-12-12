@@ -1,0 +1,46 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  href: string;
+}
+
+const { label, title, href } = Astro.props;
+---
+
+<a class="story" href={href}>
+  <span>
+    <small>{label}</small>
+    <span class="story-title">{title}</span>
+  </span>
+  <span aria-hidden="true">→</span>
+</a>
+
+<style>
+  .story {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 26px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    font: 500 17px/1.4 var(--sans);
+    letter-spacing: -0.02em;
+  }
+
+  small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font: 400 13px/1.5 var(--sans);
+    letter-spacing: normal;
+  }
+
+  .story:is(:hover, :focus-visible) .story-title {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+</style>

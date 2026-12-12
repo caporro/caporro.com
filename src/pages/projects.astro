@@ -1,31 +1,23 @@
 ---
-import PageHeading from "../components/page-heading.astro";
-import Project from "../components/project.astro";
+import ProjectList from "../components/home/projects.astro";
 import Layout from "../layouts/main.astro";
-import projects from "../collections/projects.json";
 ---
 
 <Layout
-  title="My Projects"
-  description="Projects I've built: tools, experiments, and side projects by Claudio Caporro."
+  title="Projects"
+  description="Tools I’ve built to share AI assistants, keep teams in sync and manage parallel agents."
 >
-  <section class="relative z-20 max-w-4xl mx-auto my-12 px-7 lg:px-0">
-    <PageHeading
-      title="My Projects"
-      description="Things I've built, experiments I've run, and tools I use. Always working on something new."
-    />
-
-    <div class="grid items-stretch w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-7 mt-10">
-      {
-        projects.map((project) => (
-          <Project
-            name={project.name}
-            description={project.description}
-            image={project.image}
-            url={project.url}
-          />
-        ))
-      }
-    </div>
-  </section>
+  <h1 class="sr-only">Projects</h1>
+  <ProjectList />
+  <a class="text-link archive" href="/projects/readit-md/">
+    From the archive · readit.md <span aria-hidden="true">→</span>
+  </a>
 </Layout>
+
+<style>
+  .archive {
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+</style>

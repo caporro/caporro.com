@@ -1,84 +1,109 @@
 ---
-import PageHeading from "../components/page-heading.astro";
+import projects from "../collections/projects.json";
 import Layout from "../layouts/main.astro";
+import { getWriting } from "../lib/writing";
+
+const stripFlowing = projects.find(({ slug }) => slug === "stripflowing");
+const paperStory = (await getWriting()).find(({ entry }) =>
+  entry.collection === "post" && entry.slug === stripFlowing?.post
+);
+const contacts = [
+  { name: "Telegram", address: "t.me/zeerg" },
+  { name: "LinkedIn", address: "linkedin.com/in/claudio-caporro" },
+  { name: "Medium", address: "medium.com/@claudiocaporro" },
+];
 ---
 
 <Layout
-  title="About Me"
-  description="I'm Claudio Caporro, an Engineering Manager at TeamSystem. Legacy-code tamer, AI evangelist, GitOps practitioner, and team grower."
+  title="About"
+  description="I’m Claudio Caporro. I lead engineering teams at TeamSystem and write about AI, legacy code and the tools I build."
 >
-  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
-    <PageHeading
-      title="About Me"
-      description="Hello 👋 I'm an Engineering Manager and mix of legacy-code tamer and therapist for developers on the edge."
-    />
+  <article class="reading">
+    <h1 class="page-title">Hi, I’m Claudio.</h1>
+    <div class="prose dark:prose-invert">
+      <p>
+        I lead engineering teams at TeamSystem. I write about what changes when
+        AI joins a team, especially one with a lot of legacy code.
+      </p>
+      <p>I also build tools. Sometimes the one that works best is a stack of paper.</p>
+    </div>
+    {paperStory && (
+      <a class="text-link" href={`${paperStory.href}?from=about`}>
+        Why I keep paper on my desk <span aria-hidden="true">→</span>
+      </a>
+    )}
 
-    <img src="/assets/images/about.png" alt="Claudio Caporro" class="relative z-30 w-full my-10 rounded-xl" />
+    <ul class="contacts" aria-label="Find me online">
+      {contacts.map(({ name, address }) => (
+        <li>
+          <a href={`https://${address}`}>
+            <span>{name}</span>
+            <span class="address">{address}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="text-link" href="/speaking/">Let’s talk <span aria-hidden="true">→</span></a>
 
-    <h2 class="mb-2 text-2xl font-bold dark:text-neutral-200">Who I am</h2>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg mb-4"
-    >
-      My name is Claudio Caporro and, on paper, I'm an Engineering Manager.
-    </p>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg mb-4"
-    >
-      In reality, I'm a mix of legacy-code tamer and therapist for developers on the edge, staring at a user story with no details while I explain to stakeholders why that bug isn't a bug — it's a "feature."
-    </p>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg mb-4"
-    >
-      By day, I lead development teams at a business unit at TeamSystem. By night… well, I sleep (a little. AI FOMO is real, so I study)
-    </p>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg mb-4"
-    >
-      I'm a master of Buzzword-Jitsu: I use AI for pretty much everything, even to generate plausible excuses when things go sideways. I spend my days convincing the team that AI tools aren't just a way to make someone else write your code — they're a superpower. We experiment, standardize, and share practices that move the dev role from code writer to solution designer.
-    </p>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg mb-4"
-    >
-      Everything has to be GitOps. I automate anything I can. Now, when something breaks, it does it in an elegant, observable, and traceable way.
-    </p>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg mb-4"
-    >
-      I design disaster-recovery and business continuity systems that, in theory, should survive an alien invasion. In practice, I just hope they survive the next git push —force from the intern on Friday (kidding… pushing on Fridays is banned).
-    </p>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg mb-4"
-    >
-      My mission is simple: ship projects, grow the team (with minimal psychological damage), and keep an aura of competence intact.
-    </p>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg mb-4"
-    >
-      I collect acronyms and read very long documents so I can say "we're compliant," which is the corporate way of saying "the paperwork is fine — we'll see about the rest."
-    </p>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg"
-    >
-      In the end, things work, the team puts up with me, and the company hasn't fired me yet. And that, folks, is the definition of success.
-    </p>
-
-    <h2 class="mt-5 mb-2 text-2xl font-bold lg:mt-10 sm:mt-6 dark:text-neutral-200">Let's stay in touch</h2>
-    <p
-      class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg"
-    >
-      If you want to stay updated on my work, follow me on <a
-        href="https://linkedin.com/in/claudio-caporro"
-        target="_blank"
-        class="text-indigo-600 underline">LinkedIn</a
-      >, read my articles on <a
-        href="https://medium.com/@claudiocaporro"
-        target="_blank"
-        class="text-indigo-600 underline">Medium</a
-      >, or contact me on <a
-        href="https://t.me/zeerg"
-        target="_blank"
-        class="text-indigo-600 underline">Telegram</a
-      >.
-    </p>
-  </section>
+    <details>
+      <summary>More about me</summary>
+      <div class="prose dark:prose-invert">
+        <img src="/assets/images/about.png" alt="Claudio Caporro" width="1536" height="1024" loading="lazy" />
+        <p>My name is Claudio Caporro and, on paper, I'm an Engineering Manager.</p>
+        <p>In reality, I'm a mix of legacy-code tamer and therapist for developers on the edge, staring at a user story with no details while I explain to stakeholders why that bug isn't a bug — it's a "feature."</p>
+        <p>By day, I lead development teams at a business unit at TeamSystem. By night… well, I sleep (a little. AI FOMO is real, so I study)</p>
+        <p>I'm a master of Buzzword-Jitsu: I use AI for pretty much everything, even to generate plausible excuses when things go sideways. I spend my days convincing the team that AI tools aren't just a way to make someone else write your code — they're a superpower. We experiment, standardize, and share practices that move the dev role from code writer to solution designer.</p>
+        <p>Everything has to be GitOps. I automate anything I can. Now, when something breaks, it does it in an elegant, observable, and traceable way.</p>
+        <p>I design disaster-recovery and business continuity systems that, in theory, should survive an alien invasion. In practice, I just hope they survive the next git push —force from the intern on Friday (kidding… pushing on Fridays is banned).</p>
+        <p>My mission is simple: ship projects, grow the team (with minimal psychological damage), and keep an aura of competence intact.</p>
+        <p>I collect acronyms and read very long documents so I can say "we're compliant," which is the corporate way of saying "the paperwork is fine — we'll see about the rest."</p>
+        <p>In the end, things work, the team puts up with me, and the company hasn't fired me yet. And that, folks, is the definition of success.</p>
+      </div>
+    </details>
+  </article>
 </Layout>
+
+<style>
+  .contacts {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .contacts a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px 12px;
+    min-height: 44px;
+    padding-block: 7px;
+    font: 400 15px/1.45 var(--sans);
+  }
+
+  .address {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .contacts a:is(:hover, :focus-visible) .address,
+  summary:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  details {
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    padding-block: 12px;
+    color: var(--accent);
+    font: 500 15px/1.35 var(--sans);
+  }
+</style>

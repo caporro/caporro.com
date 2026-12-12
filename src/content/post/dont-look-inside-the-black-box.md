@@ -1,5 +1,8 @@
 ---
 title: Don't Look Inside the Black Box — The Developer's New Pact with AI
+shortTitle: "Don’t Look Inside the Black Box"
+topic: "Leading teams"
+readNext: "ai-made-my-teams-faster-context-became-the-hard-part"
 description: Exploring how AI is transforming the developer role from code craftsman to strategic architect, and why treating AI-generated code as a black box might be the key to survival in the new era of software development.
 dateFormatted: April 1, 2025
 tags: ["AI", "Software Development", "Engineering"]

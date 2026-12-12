@@ -1,29 +1,10 @@
 ---
-import { getCollection } from "astro:content";
-import PostLayout from "../../layouts/post.astro";
+import Post from "../../layouts/post.astro";
+import { writingPaths } from "../../lib/writing";
 
-export async function getStaticPaths() {
-	const postEntries = await getCollection("post");
-	return postEntries.map((entry) => ({
-		params: { slug: entry.slug },
-		props: { entry },
-	}));
+export function getStaticPaths() {
+  return writingPaths("post");
 }
-
-const { entry } = Astro.props;
-const { Content } = await entry.render();
-
-const words = entry.body.split(/\s+/).filter(Boolean).length;
-const readingTime = Math.max(1, Math.ceil(words / 200));
 ---
 
-<PostLayout
-  title={entry.data.title}
-  description={entry.data.description}
-  dateFormatted={entry.data.dateFormatted}
-  image={entry.data.image}
-  tags={entry.data.tags}
-  readingTime={readingTime}
->
-  <Content />
-</PostLayout>
+<Post {...Astro.props} />

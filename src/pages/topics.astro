@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/main.astro";
+import { getWriting, topicSlug } from "../lib/writing";
+
+const writing = await getWriting();
+const topics = new Set(["Leading teams", ...writing.map((item) => item.topic)]);
+const groups = Array.from(topics, (topic) => ({
+  topic,
+  slug: topicSlug(topic),
+  // Open a subject with its essays, then offer the practical guides.
+  items: writing.filter((item) => item.topic === topic)
+    .sort((a, b) => Number(a.entry.collection === "note") - Number(b.entry.collection === "note")),
+})).filter(({ items }) => items.length);
+---
+
+<Layout
+  title="Topics"
+  description="Explore my writing about leading teams, working with AI agents and keeping documentation current."
+>
+  <h1 class="sr-only">Topics</h1>
+  {groups.map(({ topic, slug, items }, index) => (
+    <details id={slug} name="topics" open={index === 0}>
+      <summary>
+        <h2>{topic}</h2>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor">
+          <path d="M3 8h10" /><path class="vertical" d="M8 3v10" />
+        </svg>
+      </summary>
+      <ul>
+        {items.map(({ title, href }) => (
+          <li>
+            <a href={`${href}?from=topics/${slug}`}>
+              <span>{title}</span><span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))}
+</Layout>
+
+<script>
+  const topics = document.querySelectorAll<HTMLDetailsElement>('details[name="topics"]');
+  function openRequestedTopic() {
+    const requested = document.getElementById(location.hash.slice(1));
+    if (requested instanceof HTMLDetailsElement) requested.open = true;
+  }
+  openRequestedTopic();
+  window.addEventListener("hashchange", openRequestedTopic);
+  for (const topic of topics) {
+    topic.addEventListener("toggle", () => {
+      if (topic.open) {
+        for (const other of topics) {
+          if (other !== topic) other.open = false;
+        }
+        // Keep the selected group on Back without a history entry for every toggle.
+        const hash = topic === topics[0] ? "" : `#${topic.id}`;
+        if (hash !== location.hash) history.replaceState(null, "", location.pathname + location.search + hash);
+      } else if (location.hash === `#${topic.id}`) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    });
+  }
+</script>
+
+<style>
+  details { border-bottom: 1px solid var(--line); }
+  summary, a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    cursor: pointer;
+  }
+  summary {
+    list-style: none;
+    min-height: 78px;
+    padding: 18px 0;
+    font: 400 clamp(26px, 4.2vw, 41px)/1.12 var(--serif);
+    letter-spacing: -.04em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; }
+  details:first-of-type summary { padding-top: 0; min-height: 60px; }
+  details[open] summary { color: var(--accent); font-style: italic; }
+  details[open] .vertical { display: none; }
+  summary:hover { color: var(--accent); }
+  ul { padding-bottom: 22px; }
+  a {
+    min-height: 45px;
+    padding: 10px 0;
+    font: 400 clamp(16px, 2.2vw, 19px)/1.35 var(--sans);
+    letter-spacing: -.018em;
+  }
+  a span:first-child { text-wrap: balance; }
+  a span:last-child { color: var(--muted); }
+  a:is(:hover, :focus-visible) span:first-child {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+  @media (max-width: 680px) {
+    summary { font-size: clamp(26px, 7vw, 34px); min-height: 70px; }
+    details:first-of-type summary { min-height: 54px; }
+  }
+</style>
